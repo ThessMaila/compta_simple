@@ -1,0 +1,170 @@
+Guide d'Installation et d'Utilisation
+Système de Gestion de Comptes Clients (Compta Simple)
+
+Table des matières
+
+1. Introduction
+2. Prérequis
+3. Installation
+4. Démarrage
+5. Utilisation
+   5.1 Gestion des Clients
+   5.2 Gestion des Transactions
+   5.3 Relevés de Compte
+   5.4 Comprendre les Soldes
+   5.5 Règles de Comptabilité
+6. Données de Démonstration
+7. Dépannage
+
+1. Introduction
+---------------
+Cette application web permet de gérer les comptes clients, leurs transactions (dettes et paiements) et de générer des relevés de compte. Elle est développée avec le framework Laravel et utilise une base de données MySQL.
+
+2. Prérequis
+---------------
+Pour installer et utiliser l'application, vous devez avoir :
+• PHP (version 8.1 ou supérieure)
+• Composer (gestionnaire de dépendances PHP)
+• MySQL (ou MariaDB)
+
+3. Installation
+---------------
+Suivez ces étapes dans l'ordre :
+
+a) Extraire l'archive
+   • Décompressez le fichier ZIP dans le dossier de votre choix
+   • Ouvrez un terminal dans ce dossier
+
+b) Installer les dépendances PHP
+   Exécutez la commande :
+   composer install
+
+c) Configurer l'environnement
+   • Copiez le fichier .env.example en .env :
+     copy .env.example .env
+   
+   • Générez la clé d'application :
+     php artisan key:generate
+
+d) Configurer la base de données
+   • Créez une nouvelle base de données MySQL nommée "compta_simple"
+   • Si nécessaire, modifiez le fichier .env avec vos informations :
+     DB_CONNECTION=mysql
+     DB_HOST=127.0.0.1
+     DB_PORT=3306
+     DB_DATABASE=compta_simple
+     DB_USERNAME=votre_utilisateur
+     DB_PASSWORD=votre_mot_de_passe
+
+e) Créer les tables et les données de démonstration
+   Exécutez :
+   php artisan migrate --seed
+
+4. Démarrage
+---------------
+a) Lancer l'application
+   Exécutez :
+   php artisan serve
+
+b) Accéder à l'application
+   • Ouvrez votre navigateur et allez à : http://127.0.0.1:8000
+   • Connectez-vous avec l'un des comptes suivants :
+     - Admin : admin@example.com / password
+     - Comptable : comptable@example.com / password
+     - Assistant : assistant@example.com / password
+
+5. Utilisation
+---------------
+
+5.1 Gestion des Clients
+-----------------------
+• Liste des clients : Accessible depuis le menu "Clients"
+• Ajouter un client : Bouton "Ajouter un client" sur la page de liste
+• Modifier un client : Cliquez sur l'icône de modification dans la liste
+• Supprimer un client : Utilisez l'icône de suppression (attention : action irréversible)
+
+5.2 Gestion des Transactions
+---------------------------
+• Voir les transactions : Cliquez sur "Voir transactions" pour un client
+• Ajouter une transaction :
+  - Remplissez la date, le libellé
+  - Pour une dette : saisissez le montant dans "Débit"
+  - Pour un paiement : saisissez le montant dans "Crédit"
+  - Cliquez sur "Ajouter"
+
+5.3 Relevés de Compte
+--------------------
+• Consulter le relevé : Dans la page des transactions d'un client
+• Filtrer par période : Utilisez les champs de date en haut du relevé
+• Télécharger en PDF : Bouton "Télécharger Relevé"
+
+5.4 Comprendre les Soldes
+------------------------
+• Solde débiteur (rouge) : Le client doit de l'argent
+• Solde créditeur (vert) : Le client a un crédit
+• Solde initial : Peut être modifié via le bouton "Modifier Solde Initial"
+
+5.5 Règles de Comptabilité
+-------------------------
+
+Types de Transactions :
+• Dette (Débit)
+  - Augmentation de la dette du client
+  - Affiché en rouge
+  - Exemples : ventes à crédit, facturation
+
+• Paiement (Crédit)
+  - Diminution de la dette du client
+  - Affiché en vert
+  - Exemples : paiements reçus, remises
+
+États du Compte :
+• Compte Débiteur
+  - Le client doit de l'argent (solde positif)
+  - Affiché en rouge
+  - Une alerte apparaît en bas de la page
+
+• Compte Créditeur
+  - Le client a un crédit (solde négatif)
+  - Affiché en vert
+
+Affichage des Montants :
+• Tous les montants sont en FCFA sans décimales
+• Le tableau affiche :
+  - SOMME : Les montants des transactions (Débit/Crédit)
+  - SOLDE : Le solde calculé (toujours dans la colonne Débit)
+• Les totaux sont calculés automatiquement
+
+6. Données de Démonstration
+--------------------------
+L'application est pré-remplie avec :
+• 3 utilisateurs (admin, comptable, assistant)
+• 3 clients avec différents profils :
+  - Client débiteur (doit de l'argent)
+  - Client créditeur (a un crédit)
+  - Nouveau client
+• Plusieurs transactions pour chaque client
+
+7. Dépannage
+------------
+
+a) Vérifier les installations
+   Exécutez :
+   php -v
+   composer -v
+
+b) Vérifier la base de données
+   • Assurez-vous que MySQL est actif
+   • Vérifiez les permissions de l'utilisateur
+
+c) En cas d'erreur lors de l'installation
+   Exécutez :
+   composer install --ignore-platform-reqs
+   php artisan config:clear
+   php artisan cache:clear
+
+d) Si l'application ne démarre pas
+   • Vérifiez les logs dans storage/logs/laravel.log
+   • Assurez-vous que le port 8000 n'est pas déjà utilisé
+
+Note : Ce projet est un travail académique. Tous droits réservés.
